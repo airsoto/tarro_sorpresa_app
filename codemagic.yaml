@@ -1,0 +1,33 @@
+workflows:
+  ios-testflight:
+    name: Tarro Sorpresa - TestFlight
+    max_build_duration: 60
+    instance_type: mac_mini_m2
+    integrations:
+      app_store_connect: TarroSorpresa
+    environment:
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: es.angelsoto.tarrosorpresa
+      xcode: latest
+    scripts:
+      - name: Generate Xcode project
+        script: |
+          command -v xcodegen >/dev/null || brew install xcodegen
+          xcodegen generate
+      - name: Configure signing
+        script: xcode-project use-profiles
+      - name: Set build number
+        script: |
+          cd "$CM_BUILD_DIR"
+          agvtool new-version -all "$BUILD_NUMBER"
+      - name: Build IPA
+        script: |
+          xcode-project build-ipa --project TarroSorpresa.xcodeproj --scheme TarroSorpresa
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
