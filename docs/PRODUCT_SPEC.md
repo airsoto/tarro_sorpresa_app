@@ -1,4 +1,4 @@
-# Tarro Sorpresa — v1.1
+# Tarro Sorpresa — v1.2
 
 ## Concepto
 App iOS nativa minimalista. Tarro de cristal 3D inspirado en animación cinematográfica. Dos acciones principales: escribir y extraer al azar; selección táctil directa de papeles. Cada mensaje se dobla dos veces y cae físicamente en el tarro. Mostrar remitente (salvo anonimato), favorito y fecha de envío al abrirlo; permitir respuesta.
@@ -17,6 +17,12 @@ Google y Sign in with Apple. Localización por correo verificado, contemplando A
 
 ## Diseño
 Paleta propuesta: #F3A0A5, #F6C18D, #F6E39A, #B5D6A7, #A3D5ED, #A9B2E5, #D3B4E5. Color y fuente persistentes por mensaje.
+
+### Reglas visuales aprobadas
+- Mantener la caligrafía manuscrita natural del boceto; excluir Comic Sans.
+- Papeles doblados dos veces a mano, con pliegues irregulares, asimetrías y pequeñas arrugas.
+- Bordes rectos y esquinas cuadradas, sin radios de redondeo.
+- Variaciones individuales de plegado e inclinación.
 
 ## Arquitectura propuesta
 SwiftUI, RealityKit, Core Motion, Core Haptics, AVFoundation, Firebase Auth, Firestore, Cloud Functions, FCM/APNs, WidgetKit y caché SwiftData. Validación de permisos y fechas en servidor. Representación física acotada para rendimiento sin eliminar mensajes almacenados.
