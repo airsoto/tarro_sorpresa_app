@@ -22,11 +22,8 @@ struct PaperNote: Identifiable, Codable, Equatable {
     private let key = "tarro.local.notes.v1"
     init() {
         if let data = UserDefaults.standard.data(forKey: key), let saved = try? JSONDecoder().decode([PaperNote].self, from: data) { notes = saved }
-        else {
-            let samples = ["Hoy me he acordado de ti.", "Gracias por estar ahí.", "Disfruta de las pequeñas cosas.", "Que tengas un día precioso.", "Hay palabras que merece la pena guardar."]
-            notes = (0..<20).map { PaperNote(text: samples[$0 % samples.count], sender: "Demostración", color: $0 % 7, font: $0 % 3) }
-            save()
-        }
+        notes.removeAll { $0.sender == "Demostración" }
+        save()
     }
     var unread: [PaperNote] { notes.filter { !$0.archived } }
     func archive(_ id: UUID) { if let i = notes.firstIndex(where: {$0.id == id}) { notes[i].archived = true } }
